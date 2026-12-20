@@ -1,51 +1,51 @@
 # SyslogWatch
 
-Syslog server for Mac, Windows and Linux — 1.3.12
+Syslog server for Mac, Windows and Linux — 1.4.0
 
 This is a copy of the guide published at https://meshwatch.app/docs/syslogwatch/?utm_source=github, where it is also available in 日本語, 한국어 and 简体中文.
 
 > **In this version**
 >
-> - A **History** view, next to *Summary* and *Live log*: pick a date range (up to 366 days) to see totals by month or day, by severity and the busiest hosts, and the matching messages page by page. A status band says whether every stored message in the range was read. *Search archived logs* now opens it.
-> - **Export every matching message in a range to one CSV file**, in the background, with progress and *Stop*. The file’s Status line reads COMPLETE or NOT COMPLETE. Available in the same editions as the existing Export.
-> - [Log retention](#retention) is open to every edition, Free included, and *Settings → Log Retention* shows the folder, size, oldest day, a yearly estimate and free disk space. **If you used retention before, press *Apply these limits* once after upgrading** — a value left by an earlier version is on hold, and nothing is removed by retention until you choose *Apply these limits* or *Clear them*.
-> - TCP accepts RFC 6587 octet-counted framing (the default of syslog-ng’s `syslog()` driver) as well as newline-delimited messages. A [MeshWatch Suite](https://meshwatch.app/console/?utm_source=github#pricing) key is accepted in the licence field, and the Windows setup wizard is always in English.
-> - **Fixed:** octet-counted TCP messages were merged together or stored as RAW / Notice; a TCP message cut short by the sender now keeps its priority and is marked `[Incomplete message: …]`; two messages received back to back could be written to the daily file in the wrong order.
+> - **Any port from 1 to 65535**, including the standard **514**. On Linux, enable the `AmbientCapabilities` line in the service unit — see section 4, *Firewall*.
+> - **Receive syslog over TLS** on port 6514, with a self-signed certificate you can copy to senders.
+> - **Forward** messages to up to 5 other servers; **silent-device alerts**; **thresholds** on rules ("N times within a period"); **webhooks** (JSON, Slack-compatible, Teams). These are Enterprise features.
+> - **Server mode, and Linux without a keyring:** the SMTP password is now kept when SyslogWatch restarts. After updating, enter it once more in Settings and save.
+> - **Free plan:** rules beyond three are kept, not deleted, and marked as not running.
 >
-> [Full release notes](https://meshwatch.app/release-notes/?utm_source=github#syslogwatch-1-3-12)
+> [Full release notes](https://meshwatch.app/release-notes/?utm_source=github#syslogwatch-1-4-0)
 
 ## 1. Install
 
 Pick the build for the machine you are installing on. Every file below is the current release; older versions are listed on the [release notes](https://meshwatch.app/release-notes/?utm_source=github) page.
 
-- [macOS · Apple silicon](https://meshwatch.app/syslogwatch/downloads/SyslogWatch-1.3.12-macos-arm64.dmg) SyslogWatch-1.3.12-macos-arm64.dmg
-- [macOS · Intel](https://meshwatch.app/syslogwatch/downloads/SyslogWatch-1.3.12-macos-x64.dmg) SyslogWatch-1.3.12-macos-x64.dmg
-- [Windows installer](https://meshwatch.app/syslogwatch/downloads/SyslogWatch-1.3.12-windows-x64-setup.exe) SyslogWatch-1.3.12-windows-x64-setup.exe
-- [Windows portable](https://meshwatch.app/syslogwatch/downloads/SyslogWatch-1.3.12-windows-x64-portable.exe) SyslogWatch-1.3.12-windows-x64-portable.exe
-- [Windows portable ZIP](https://meshwatch.app/syslogwatch/downloads/SyslogWatch-1.3.12-win.zip) SyslogWatch-1.3.12-win.zip
-- [Linux · Debian/Ubuntu](https://meshwatch.app/syslogwatch/downloads/SyslogWatch-1.3.12-linux-amd64.deb) SyslogWatch-1.3.12-linux-amd64.deb
-- [Linux · AppImage](https://meshwatch.app/syslogwatch/downloads/SyslogWatch-1.3.12-linux-x86_64.AppImage) SyslogWatch-1.3.12-linux-x86_64.AppImage
-- [Linux · tar.gz](https://meshwatch.app/syslogwatch/downloads/SyslogWatch-1.3.12-linux-x64.tar.gz) SyslogWatch-1.3.12-linux-x64.tar.gz
+- [macOS · Apple silicon](https://meshwatch.app/syslogwatch/downloads/SyslogWatch-1.4.0-macos-arm64.dmg) SyslogWatch-1.4.0-macos-arm64.dmg
+- [macOS · Intel](https://meshwatch.app/syslogwatch/downloads/SyslogWatch-1.4.0-macos-x64.dmg) SyslogWatch-1.4.0-macos-x64.dmg
+- [Windows installer](https://meshwatch.app/syslogwatch/downloads/SyslogWatch-1.4.0-windows-x64-setup.exe) SyslogWatch-1.4.0-windows-x64-setup.exe
+- [Windows portable](https://meshwatch.app/syslogwatch/downloads/SyslogWatch-1.4.0-windows-x64-portable.exe) SyslogWatch-1.4.0-windows-x64-portable.exe
+- [Windows portable ZIP](https://meshwatch.app/syslogwatch/downloads/SyslogWatch-1.4.0-win.zip) SyslogWatch-1.4.0-win.zip
+- [Linux · Debian/Ubuntu](https://meshwatch.app/syslogwatch/downloads/SyslogWatch-1.4.0-linux-amd64.deb) SyslogWatch-1.4.0-linux-amd64.deb
+- [Linux · AppImage](https://meshwatch.app/syslogwatch/downloads/SyslogWatch-1.4.0-linux-x86_64.AppImage) SyslogWatch-1.4.0-linux-x86_64.AppImage
+- [Linux · tar.gz](https://meshwatch.app/syslogwatch/downloads/SyslogWatch-1.4.0-linux-x64.tar.gz) SyslogWatch-1.4.0-linux-x64.tar.gz
 
 **Verify what you downloaded.** The published checksums are at [SyslogWatch-SHA256SUMS.txt](https://meshwatch.app/syslogwatch/downloads/SyslogWatch-SHA256SUMS.txt)
 
 On macOS or Linux:
 
 ```
-shasum -a 256 SyslogWatch-1.3.12-macos-arm64.dmg
+shasum -a 256 SyslogWatch-1.4.0-macos-arm64.dmg
 ```
 
 On Windows:
 
 ```
-Get-FileHash -Algorithm SHA256 SyslogWatch-1.3.12-windows-x64-setup.exe
+Get-FileHash -Algorithm SHA256 SyslogWatch-1.4.0-windows-x64-setup.exe
 ```
 
 The macOS build is notarised by Apple, so it opens without a warning. **The Windows installer is Authenticode-signed and timestamped.** The certificate is new, so SmartScreen may still show a warning until it has built reputation — if it does, choose *More info → Run anyway* ([what the screen means and how to check the publisher](https://meshwatch.app/docs/windows-smartscreen/?utm_source=github)).
 
 ## 2. First run
 
-1. SyslogWatch listens on **UDP and TCP port 1514** by default. That is above 1024, so it does not need an administrator password. Over TCP it accepts both newline-delimited messages and RFC 6587 octet-counted framing (the default of syslog-ng’s `syslog()` driver); the framing is decided once per connection, from the first message.
+1. SyslogWatch listens on **UDP and TCP port 1514** by default, which does not require elevated OS privileges; allow the port through your firewall if your system blocks incoming traffic. Over TCP it accepts both newline-delimited messages and RFC 6587 octet-counted framing (the default of syslog-ng’s `syslog()` driver); the framing is decided once per connection, from the first message.
 2. On the equipment you want logs from — router, switch, NAS, firewall, server — set the syslog destination to this computer’s local IP address and port 1514.
 3. Messages appear as they arrive. If nothing arrives, the firewall is the usual reason; see Troubleshooting.
 4. The port can be changed in *Settings → Receiving Server*. Ports below 1024 need elevated access.
@@ -64,7 +64,27 @@ RFC 5424 asks for UTF-8, but many devices and Windows event-log forwarders send 
 
 ### Alert rules
 
-Rules match on severity, host and text. Free includes up to 3 rules; Pro raises the limit to 50 and adds email delivery.
+Rules match on severity, host and text. Free runs up to 3 enabled rules — more can be kept, and are marked as not running. Enterprise has no rule limit and adds email delivery, forwarding, thresholds, silent-device alerts and webhooks.
+
+### Thresholds on rules
+
+In *Settings*, open *Advanced rule builder* and fill in *Matches needed* and *Within (seconds)*. The rule then fires only when it has matched that many times within the period — five failed logins in a minute, not one — and then starts counting again. Tick *Count each device separately* to count per device. Leave *Matches needed* empty to fire on every match. *Test against recent logs* shows how many recent messages match and how often the rule would have fired with the threshold. Enterprise.
+
+### Quiet devices
+
+Alert rules react to a message that arrives; a quiet-device watch reacts to the messages that do not. Under *Settings → Quiet devices*, press *Add watch*, list device names or addresses separated by commas, and enter the number of minutes without a message. A plain name such as `core-fw1` is expected to send, so it is reported even if it has never sent anything; a pattern such as `sw-*` covers the devices SyslogWatch has heard from. Tick *Sound*, *Email* or *Webhook* for how you want to be told. You get one alert when a device goes quiet and one when it sends again, and the Summary lists the devices that are quiet now. Nothing is reported until the full period has passed after SyslogWatch starts. Enterprise; on the Free plan, watches you entered earlier are kept but do not run.
+
+### Webhooks
+
+Webhooks post alerts to another system over HTTP — a chat channel, a ticket system or an automation tool. Under *Settings → Webhooks*, add up to 5 addresses and choose a format for each: *JSON* sends the rule, severity, device, message and time as fields; *Chat text* sends one text message in the form Slack-compatible incoming webhooks accept; *Teams card* sends an Adaptive Card. A rule posts when it has the webhook action; a quiet-device watch posts when its *Webhook* box is ticked. The address is kept like a password: once saved it is not shown again, only its host name. A rule’s cooldown, hourly cap and digest window apply to webhooks as well. *Send test* posts a test message. A post that fails with a network error, a timeout or a 5xx or 429 answer is tried once more; a post that still fails, or is refused with another error, is shown here and on the Summary. Enterprise; on the Free plan, saved webhooks are kept but nothing is posted.
+
+### Forwarding
+
+Forwarding sends a copy of what SyslogWatch receives to another syslog server — a SIEM, a second collector or a head-office server. SyslogWatch keeps its own copy either way. Under *Settings → Forwarding*, add up to 5 destinations with an address, a port and UDP or TCP. *Keep the device name* rewrites the header so the other server sees the device that sent the message instead of this computer; *As received* leaves the header as it arrived. *Every message* forwards everything; *Only messages a rule forwards* sends just the messages matched by an alert rule that has the Forward action. Over TCP, up to 10,000 messages wait while the destination cannot be reached; beyond that the oldest are dropped and counted. Changes take effect when you press *Save*. Enterprise; on the Free plan, saved destinations are kept but nothing is sent to them.
+
+### Syslog over TLS
+
+Under *Settings → Receiving server*, tick *Also receive over TLS (encrypted TCP)*. Senders that support syslog over TLS connect to the TLS port; 6514 is the usual one. UDP and TCP on the listening port keep working. Leave both file fields empty and SyslogWatch creates its own certificate: after saving, use *Copy certificate* and give it to each sender as the trusted (CA) certificate. To use a certificate from your organisation, enter the paths of the certificate and private key files (PEM) on the computer SyslogWatch runs on. TLS 1.2 or newer is required; client certificates are not checked. Open the TLS port on your firewall as well. Available in every edition, Free included.
 
 ### Retention
 
@@ -84,7 +104,7 @@ Everything SyslogWatch records stays on the computer it runs on. None of it is s
 
 ### Licence keys
 
-The key arrives by email after purchase. Paste it into the app and it is checked on this computer against the public key built into the app, so **SyslogWatch never contacts a licensing server** — it works on a network with no internet access. When the 30-day trial ends, or a subscription lapses, SyslogWatch keeps running on Free: it keeps receiving and storing every message, with up to 3 alert rules.
+The key arrives by email after purchase. Paste it into the app and it is checked on this computer against the public key built into the app, so **SyslogWatch never contacts a licensing server** — it works on a network with no internet access. When the 30-day trial ends, or an Enterprise key expires, SyslogWatch keeps running on Free: it keeps receiving and storing every message, with up to 3 alert rules.
 
 ### Licence agreement
 

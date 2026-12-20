@@ -20,11 +20,17 @@ required.
 ## What it does
 
 - Receives syslog over UDP and TCP, and parses RFC 3164 and RFC 5424.
-- Listens on port 1514 by default, so it starts without administrator rights.
+- Listens on port 1514 by default, so it starts without administrator rights; any port
+  from 1 to 65535, including the standard 514, can be set instead.
+- Receives syslog over TLS on port 6514, with a self-signed certificate you can copy to
+  your senders.
 - Shows messages live, with severity colours and filter-as-you-type.
 - Saves every message to disk on your own machine.
 - Alert rules match on severity, host, program and message text, then play a sound or
   send email through your own SMTP server, with rate limits.
+- Enterprise adds forwarding to up to five other servers, alerts when a device that should
+  be sending goes quiet, rule thresholds (N matches within a period) and webhooks for
+  Slack-compatible chat, Microsoft Teams or your own JSON endpoint.
 - AI anomaly detection (Enterprise) learns what a normal day looks like on your own
   equipment and reports sudden spikes and messages it has never seen before. It runs
   inside the app: no cloud service, no API key, no model to download.
@@ -42,11 +48,13 @@ https://meshwatch.app/syslogwatch/?utm_source=github#downloads
 
 The same files, with the same checksums, are attached to the
 [latest release](https://github.com/MeshWatch/syslogwatch-releases/releases/latest) in this
-repository. The macOS builds are notarised by Apple and the Windows installer is
-Authenticode-signed.
+repository. The macOS builds are notarised by Apple, and the Windows installer and portable
+EXE are Authenticode-signed.
 
-There is a free tier that does not expire. What the paid tiers add is listed on the
-product page.
+There are two editions. Free does not expire: when the trial ends, SyslogWatch keeps
+receiving and storing messages on the Free plan. Enterprise is one MeshWatch Suite key
+that turns on the Enterprise features in all six MeshWatch desktop products and MeshWatch
+Console. The product page lists what each edition includes.
 
 ## Quick start
 
