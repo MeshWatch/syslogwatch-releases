@@ -41,7 +41,7 @@ On Windows:
 Get-FileHash -Algorithm SHA256 SyslogWatch-1.4.0-windows-x64-setup.exe
 ```
 
-The macOS build is notarised by Apple, so it opens without a warning. **The Windows installer is Authenticode-signed and timestamped.** The certificate is new, so SmartScreen may still show a warning until it has built reputation — if it does, choose *More info → Run anyway* ([what the screen means and how to check the publisher](https://meshwatch.app/docs/windows-smartscreen/?utm_source=github)).
+The macOS build is notarised by Apple, so it opens without a warning. **The Windows installer is Authenticode-signed and timestamped.** The certificate is new, so SmartScreen may still show a warning until it has built reputation — if it does, choose *More info → Run anyway* ([what the screen means and how to continue](https://meshwatch.app/docs/windows-smartscreen/?utm_source=github)).
 
 ## 2. First run
 
