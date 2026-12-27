@@ -52,10 +52,9 @@ repository. The macOS builds are notarised by Apple, and the Windows installer a
 EXE are Authenticode-signed.
 
 **If Windows shows a blue "Windows protected your PC" window:** Windows can show this for a
-new installer that has not built up a reputation yet. Click *More info*, make sure the file
-came from meshwatch.app or this repository and that a publisher is shown, then click
-*Run anyway*. If the window says "Unknown publisher", do not run the file. This page shows
-[what the window means and how to check the signature](https://meshwatch.app/docs/windows-smartscreen/?utm_source=github).
+new installer that has not built up a reputation yet. Click *More info*, make sure this is the
+file you downloaded from meshwatch.app or this repository, then click *Run anyway*.
+[What the window means](https://meshwatch.app/docs/windows-smartscreen/?utm_source=github)
 
 There are two editions. Free does not expire: when the trial ends, SyslogWatch keeps
 receiving and storing messages on the Free plan. Enterprise is one MeshWatch Suite key
